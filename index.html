@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultra Premium System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{
+  background:radial-gradient(circle at top,#0b1220,#020617);
+  color:#e5e7eb;
+}.card{ max-width:420px; margin:28px auto; background:linear-gradient(180deg,rgba(17,24,39,0.95),rgba(2,6,23,0.95)); border-radius:18px; box-shadow:0 30px 90px rgba(0,0,0,0.9); overflow:hidden; border:1px solid rgba(255,255,255,0.06); }
+
+.header{ padding:26px; background:linear-gradient(135deg,#1d4ed8,#2563eb); } .header h2{font-size:22px;font-weight:600;letter-spacing:0.3px;} .header p{font-size:12px;opacity:0.75;margin-top:4px;}
+
+.tabs{ display:flex; margin:14px; background:#0f172a; border-radius:12px; padding:4px; } .tab{ flex:1; padding:10px; text-align:center; border-radius:10px; font-size:13px; color:#9ca3af; cursor:pointer; transition:0.25s; } .active{ background:#2563eb; color:#fff; font-weight:600; }
+
+.form{padding:18px;} .input{ position:relative; } .input input{ width:100%; padding:14px; margin-bottom:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.06); background:#020617; color:#fff; }
+
+.btn{ width:100%; padding:14px; border:none; border-radius:10px; background:linear-gradient(90deg,#22c55e,#4ade80); color:#000; font-weight:600; cursor:pointer; box-shadow:0 8px 25px rgba(34,197,94,0.4); transition:0.25s; } .btn:hover{transform:translateY(-1px);}
+
+/* BONUS MODAL REALISTIC */ .modal{ position:fixed; inset:0; background:rgba(0,0,0,0.9); display:none; align-items:center; justify-content:center; } .modal-box{ width:320px; background:linear-gradient(135deg,#020617,#111827); border-radius:18px; border:1px solid rgba(255,255,255,0.08); padding:26px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.8); animation:fadeUp 0.35s ease; } @keyframes fadeUp{ from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} } .modal-box h2{font-size:28px;color:#22c55e;} .modal-box p{font-size:13px;color:#9ca3af;margin-top:5px;}
+
+/* CHANNEL */ .channel{ display:none; padding:18px; } .channel h3{font-size:18px;margin-bottom:6px;} .channel p{font-size:12px;color:#9ca3af;margin-bottom:12px;}
+
+.progress{ background:#020617; height:8px; border-radius:10px; overflow:hidden; margin-bottom:12px; } .bar{ height:100%; width:0%; background:linear-gradient(90deg,#22c55e,#4ade80); transition:0.3s; }
+
+.link-box{ background:#020617; padding:12px; border-radius:10px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; border:1px solid rgba(255,255,255,0.05); } .join-btn{ background:#2563eb; border:none; padding:8px 14px; border-radius:8px; color:#fff; font-size:12px; cursor:pointer; } .joined{ background:#16a34a !important; }
+
+.done{ margin-top:12px; background:#374151; color:#9ca3af; } </style>
+
+</head>
+<body><div class="card" id="auth">
+  <div class="header">
+    <h2>Secure Access</h2>
+    <p>Authenticate to continue</p>
+  </div>  <div class="tabs">
+    <div class="tab active" onclick="showRegister()">Register</div>
+    <div class="tab" onclick="showLogin()">Login</div>
+  </div>  <div class="form" id="register">
+    <div class="input"><input placeholder="Phone Number"></div>
+    <div class="input"><input type="password" placeholder="Create Password"></div>
+    <button class="btn" onclick="openBonus()">Create Account</button>
+  </div>  <div class="form" id="login" style="display:none;">
+    <div class="input"><input placeholder="Phone Number"></div>
+    <div class="input"><input type="password" placeholder="Password"></div>
+    <button class="btn" onclick="openBonus()">Login</button>
+  </div>
+</div><!-- BONUS --><div class="modal" id="bonus">
+  <div class="modal-box">
+    <h2>₹77 - ₹777</h2>
+    <p>Bonus Activated Successfully</p>
+    <button class="btn" onclick="showChannel()">Claim Now</button>
+  </div>
+</div><!-- CHANNEL --><div class="card channel" id="channel">
+  <h3>Verification Required</h3>
+  <p>Join all channels to unlock access</p>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <p id="count">0 / 5 Completed</p>  <div class="link-box">
+    <span>Channel 1</span>
+    <button class="join-btn" id="b0" onclick="join(0)">Join</button>
+  </div>
+  <div class="link-box">
+    <span>Channel 2</span>
+    <button class="join-btn" id="b1" onclick="join(1)">Join</button>
+  </div>
+  <div class="link-box">
+    <span>Channel 3</span>
+    <button class="join-btn" id="b2" onclick="join(2)">Join</button>
+  </div>
+  <div class="link-box">
+    <span>Channel 4</span>
+    <button class="join-btn" id="b3" onclick="join(3)">Join</button>
+  </div>
+  <div class="link-box">
+    <span>Channel 5</span>
+    <button class="join-btn" id="b4" onclick="join(4)">Join</button>
+  </div><button class="btn done" onclick="finish()">I am Done</button>
+
+</div><script>
+let joined=[false,false,false,false,false];
+let links=[
+"https://t.me/+oU-QbbREjx81NzE1",
+"https://t.me/+oU-QbbREjx81NzE1",
+"https://t.me/+oU-QbbREjx81NzE1",
+"https://t.me/+oU-QbbREjx81NzE1",
+"https://t.me/+oU-QbbREjx81NzE1"
+];
+
+function showRegister(){
+ document.getElementById('register').style.display='block';
+ document.getElementById('login').style.display='none';
+}
+function showLogin(){
+ document.getElementById('register').style.display='none';
+ document.getElementById('login').style.display='block';
+}
+function openBonus(){
+ document.getElementById('bonus').style.display='flex';
+}
+function showChannel(){
+ document.getElementById('bonus').style.display='none';
+ document.getElementById('auth').style.display='none';
+ document.getElementById('channel').style.display='block';
+}
+
+function join(i){
+ window.open(links[i],'_blank');
+ if(!joined[i]){
+   joined[i]=true;
+   document.getElementById('b'+i).innerText='Joined';
+   document.getElementById('b'+i).classList.add('joined');
+ }
+ update();
+}
+
+function update(){
+ let count=joined.filter(x=>x).length;
+ document.getElementById('count').innerText=count+" / 5 Completed";
+ document.getElementById('bar').style.width=(count/5*100)+"%";
+}
+
+function finish(){
+ let count=joined.filter(x=>x).length;
+ if(count<5){
+   alert('Complete all joins');
+ }else{
+   alert('Verification Success');
+ }
+}
+</script></body>
+</html>
